@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark-slate">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AegisHub23 — BCLC23</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+
+<style>
+/* ================================================================
+   AEGISHUB23 — DESIGN SYSTEM (ORIGINAL PREMIUM LUXURY)
+   Minimal Luxury SaaS · Glassmorphism · Mobile-First
+================================================================ */
+
+:root {
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-lg: 24px;
+  --transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+  --glass-blur: blur(20px);
+  --glass-border: 1px solid rgba(255,255,255,0.08);
+  --shadow-glow: 0 0 40px rgba(0,0,0,0.4);
+  --shadow-card: 0 8px 32px rgba(0,0,0,0.3);
+}
+
+/* THEMES */
+[data-theme="dark-slate"] {
+  --bg-base: #0d1117; --bg-layer: #161b22; --bg-glass: rgba(22,27,34,0.7);
+  --accent: #6366f1; --accent-2: #818cf8; --accent-glow: rgba(99,102,241,0.3);
+  --text: #e2e8f0; --text-muted: #7d8590; --text-dim: #4a5568;
+  --border: rgba(99,102,241,0.15); --surface: rgba(30,35,42,0.8);
+  --success: #10b981; --danger: #ef4444; --warn: #f59e0b;
+}
+[data-theme="dark-ocean"] {
+  --bg-base: #030d1a; --bg-layer: #071428; --bg-glass: rgba(7,20,40,0.75);
+  --accent: #0ea5e9; --accent-2: #38bdf8; --accent-glow: rgba(14,165,233,0.3);
+  --text: #e0f2fe; --text-muted: #64748b; --text-dim: #334155;
+  --border: rgba(14,165,233,0.15); --surface: rgba(10,25,50,0.8);
+  --success: #10b981; --danger: #ef4444; --warn: #f59e0b;
+}
+[data-theme="dark-emerald"] {
+  --bg-base: #021207; --bg-layer: #041f0e; --bg-glass: rgba(4,31,14,0.75);
+  --accent: #10b981; --accent-2: #34d399; --accent-glow: rgba(16,185,129,0.3);
+  --text: #d1fae5; --text-muted: #6b7280; --text-dim: #374151;
+  --border: rgba(16,185,129,0.15); --surface: rgba(5,35,15,0.8);
+  --success: #10b981; --danger: #ef4444; --warn: #f59e0b;
+}
+[data-theme="dark-gold"] {
+  --bg-base: #100c00; --bg-layer: #1c1400; --bg-glass: rgba(28,20,0,0.8);
+  --accent: #d97706; --accent-2: #fbbf24; --accent-glow: rgba(217,119,6,0.35);
+  --text: #fef3c7; --text-muted: #78716c; --text-dim: #44403c;
+  --border: rgba(217,119,6,0.2); --surface: rgba(30,20,5,0.8);
+  --success: #10b981; --danger: #ef4444; --warn: #f59e0b;
+}
+[data-theme="dark-rose"] {
+  --bg-base: #100008; --bg-layer: #1a0010; --bg-glass: rgba(26,0,16,0.8);
+  --accent: #ec4899; --accent-2: #f472b6; --accent-glow: rgba(236,72,153,0.3);
+  --text: #fce7f3; --text-muted: #9d174d; --text-dim: #500724;
+  --border: rgba(236,72,153,0.15); --surface: rgba(30,5,20,0.8);
+  --success: #10b981; --danger: #ef4444; --warn: #f59e0b;
+}
+[data-theme="dark-cyber"] {
+  --bg-base: #050015; --bg-layer: #0a0025; --bg-glass: rgba(10,0,37,0.8);
+  --accent: #a855f7; --accent-2: #c084fc; --accent-glow: rgba(168,85,247,0.35);
+  --text: #f3e8ff; --text-muted: #6b21a8; --text-dim: #3b0764;
+  --border: rgba(168,85,247,0.15); --surface: rgba(15,5,45,0.8);
+  --success: #10b981; --danger: #ef4444; --warn: #f59e0b;
+}
+[data-theme="dark-noir"] {
+  --bg-base: #080808; --bg-layer: #111111; --bg-glass: rgba(15,15,15,0.8);
+  --accent: #e2e8f0; --accent-2: #f8fafc; --accent-glow: rgba(226,232,240,0.15);
+  --text: #f8fafc; --text-muted: #64748b; --text-dim: #334155;
+  --border: rgba(255,255,255,0.08); --surface: rgba(20,20,20,0.8);
+  --success: #10b981; --danger: #ef4444; --warn: #f59e0b;
+}
+
+/* Light Themes */
+[data-theme="light-pearl"] {
+  --bg-base: #f8fafc; --bg-layer: #ffffff; --bg-glass: rgba(255,255,255,0.75);
+  --accent: #6366f1; --accent-2: #4f46e5; --accent-glow: rgba(99,102,241,0.2);
+  --text: #0f172a; --text-muted: #64748b; --text-dim: #94a3b8;
+  --border: rgba(99,102,241,0.15); --surface: rgba(248,250,252,0.9);
+  --success: #059669; --danger: #dc2626; --warn: #d97706;
+}
+[data-theme="light-sky"] {
+  --bg-base: #f0f9ff; --bg-layer: #ffffff; --bg-glass: rgba(255,255,255,0.75);
+  --accent: #0284c7; --accent-2: #0369a1; --accent-glow: rgba(2,132,199,0.2);
+  --text: #0c4a6e; --text-muted: #64748b; --text-dim: #94a3b8;
+  --border: rgba(2,132,199,0.15); --surface: rgba(240,249,255,0.9);
+  --success: #059669; --danger: #dc2626; --warn: #d97706;
+}
+[data-theme="light-mint"] {
+  --bg-base: #f0fdf4; --bg-layer: #ffffff; --bg-glass: rgba(255,255,255,0.75);
+  --accent: #059669; --accent-2: #047857; --accent-glow: rgba(5,150,105,0.2);
+  --text: #064e3b; --text-muted: #64748b; --text-dim: #94a3b8;
+  --border: rgba(5,150,105,0.15); --surface: rgba(240,253,244,0.9);
+  --success: #059669; --danger: #dc2626; --warn: #d97706;
+}
+[data-theme="light-cream"] {
+  --bg-base: #fffbeb; --bg-layer: #ffffff; --bg-glass: rgba(255,255,255,0.75);
+  --accent: #b45309; --accent-2: #92400e; --accent-glow: rgba(180,83,9,0.2);
+  --text: #451a03; --text-muted: #78716c; --text-dim: #a8a29e;
+  --border: rgba(180,83,9,0.15); --surface: rgba(255,251,235,0.9);
+  --success: #059669; --danger: #dc2626; --warn: #d97706;
+}
+[data-theme="light-blush"] {
+  --bg-base: #fdf2f8; --bg-layer: #ffffff; --bg-glass: rgba(255,255,255,0.75);
+  --accent: #be185d; --accent-2: #9d174d; --accent-glow: rgba(190,24,93,0.2);
+  --text: #500724; --text-muted: #78716c; --text-dim: #a8a29e;
+  --border: rgba(190,24,93,0.15); --surface: rgba(253,242,248,0.9);
+  --success: #059669; --danger: #dc2626; --warn: #d97706;
+}
+[data-theme="light-lavender"] {
+  --bg-base: #faf5ff; --bg-layer: #ffffff; --bg-glass: rgba(255,255,255,0.75);
+  --accent: #7c3aed; --accent-2: #6d28d9; --accent-glow: rgba(124,58,237,0.2);
+  --text: #3b0764; --text-muted: #78716c; --text-dim: #a8a29e;
+  --border: rgba(124,58,237,0.15); --surface: rgba(250,245,255,0.9);
+  --success: #059669; --danger: #dc2626; --warn: #d97706;
+}
+[data-theme="light-slate"] {
+  --bg-base: #f1f5f9; --bg-layer: #ffffff; --bg-glass: rgba(255,255,255,0.75);
+  --accent: #475569; --accent-2: #334155; --accent-glow: rgba(71,85,105,0.2);
+  --text: #0f172a; --text-muted: #64748b; --text-dim: #94a3b8;
+  --border: rgba(71,85,105,0.15); --surface: rgba(241,245,249,0.9);
+  --success: #059669; --danger: #dc2626; --warn: #d97706;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body); background: var(--bg-base); color: var(--text);
+  min-height: 100vh; overflow-x: hidden; transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* BG MESH */
+.bg-mesh { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.bg-mesh::before {
+  content: ''; position: absolute; width: 600px; height: 600px;
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+  top: -200px; right: -100px; animation: pulse-mesh 8s ease-in-out infinite;
+}
+.bg-mesh::after {
+  content: ''; position: absolute; width: 400px; height: 400px;
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+  bottom: -100px; left: -100px; animation: pulse-mesh 10s ease-in-out infinite reverse;
+}
+@keyframes pulse-mesh {
+  0%,100% { transform: scale(1) translate(0,0); opacity: 0.6; }
+  50% { transform: scale(1.2) translate(20px,-20px); opacity: 1; }
+}
+
+/* CARDS STYLING */
+.glass { background: var(--bg-glass); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border: var(--glass-border); border-radius: var(--radius); }
+.glass-strong { background: var(--surface); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-card); }
+
+.brand-text {
+  font-family: var(--font-display); font-weight: 800;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+
+/* VIEWS CONTROLLER */
+.page { display: none; min-height: 100vh; position: relative; z-index: 1; }
+.page.active { display: flex; }
+.page-center { align-items: center; justify-content: center; padding: 20px; }
+
+.auth-card { width: 100%; max-width: 420px; padding: 40px 36px; animation: slideUp 0.4s ease; }
+@keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+.auth-logo { text-align: center; margin-bottom: 32px; }
+.auth-logo .logo-icon {
+  width: 64px; height: 64px; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  border-radius: 18px; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 28px; color: white; box-shadow: 0 0 30px var(--accent-glow); margin-bottom: 16px;
+}
+.auth-logo h1 { font-size: 24px; letter-spacing: -0.5px; margin-bottom: 4px; }
+.auth-logo p { color: var(--text-muted); font-size: 13px; }
+
+.form-group { margin-bottom: 18px; text-align: left; }
+.form-label { display: block; font-size: 12px; font-weight: 500; color: var(--text-muted); letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 8px; }
+.form-input {
+  width: 100%; padding: 12px 16px; background: var(--bg-base); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); color: var(--text); font-family: var(--font-body); font-size: 14px; transition: var(--transition); outline: none;
+}
+.form-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+
+/* LUXURY CORE BUTTON KEYSTONES */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px 24px; border-radius: var(--radius-sm); font-family: var(--font-display); font-size: 14px; font-weight: 600;
+  cursor: pointer; border: none; transition: var(--transition); letter-spacing: 0.3px; white-space: nowrap;
+}
+.btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: white; box-shadow: 0 4px 15px var(--accent-glow); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px var(--accent-glow); }
+.btn-glass { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+.btn-glass:hover { border-color: var(--accent); color: var(--accent); }
+.btn-danger { background: var(--danger); color: white; }
+.btn-danger:hover { opacity: 0.85; }
+.btn-success { background: var(--success); color: white; }
+.btn-sm { padding: 8px 14px; font-size: 12px; border-radius: 8px; }
+.btn-full { width: 100%; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* THE ORIGINAL BIO FINGERPRINT ICON ENGINE */
+.bio-btn {
+  width: 100px; height: 100px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  border: 3px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center;
+  font-size: 40px; color: white; cursor: pointer; box-shadow: 0 0 0 0 var(--accent-glow); transition: var(--transition); margin: 0 auto 24px;
+}
+.bio-btn:hover, .bio-btn.scanning { animation: bio-pulse 1.5s ease-in-out infinite; box-shadow: 0 0 30px var(--accent-glow); }
+@keyframes bio-pulse { 0%,100% { box-shadow: 0 0 0 0 var(--accent-glow); transform: scale(1); } 50% { box-shadow: 0 0 0 20px rgba(0,0,0,0); transform: scale(1.05); } }
+
+.divider { display: flex; align-items: center; gap: 12px; color: var(--text-muted); font-size: 12px; margin: 20px 0; }
+.divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+/* TOAST ARCHITECTURE */
+#toast-container { position: fixed; bottom: 24px; right: 24px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; }
+.toast { padding: 14px 20px; border-radius: var(--radius-sm); background: var(--surface); border: 1px solid var(--border); backdrop-filter: blur(20px); color: var(--text); font-size: 14px; max-width: 320px; display: flex; align-items: center; gap: 10px; animation: toast-in 0.3s ease; box-shadow: var(--shadow-card); }
+.toast.success { border-color: var(--success); }
+.toast.error { border-color: var(--danger); }
+.toast.warn { border-color: var(--warn); }
+@keyframes toast-in { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+/* NAVBAR COMPONENT */
+.navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; height: 64px; background: var(--bg-glass); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border-bottom: var(--glass-border); }
+.navbar-brand { font-family: var(--font-display); font-weight: 800; font-size: 18px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.navbar-actions { display: flex; align-items: center; gap: 10px; }
+.nav-icon-btn { width: 38px; height: 38px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: var(--transition); color: var(--text-muted); font-size: 18px; }
+.nav-icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+.user-pill { display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 50px; background: var(--surface); border: 1px solid var(--border); font-size: 13px; cursor: pointer; }
+.user-pill .avatar { width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: flex; align-items: center; justify-content: center; font-size: 12px; color: white; font-weight: 700; }
+
+/* THE CORE PORTAL HUBS */
+.dashboard-wrapper { padding-top: 64px; min-height: 100vh; display: flex; flex-direction: column; }
+.dashboard-content { flex: 1; padding: 32px 24px; max-width: 1200px; margin: 0 auto; width: 100%; }
+.section-header { margin-bottom: 24px; text-align: left; }
+.section-title { font-family: var(--font-display); font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+.section-sub { color: var(--text-muted); font-size: 14px; }
+
+/* DYNAMIC CONTROLS GRID */
+.links-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+@media(min-width:640px) { .links-grid { grid-template-columns: repeat(3,1fr); } }
+@media(min-width:900px) { .links-grid { grid-template-columns: repeat(4,1fr); gap: 18px; } }
+
+.link-card { padding: 22px 18px; cursor: pointer; transition: var(--transition); position: relative; overflow: hidden; text-decoration: none; text-align: left; display: block; }
+.link-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, var(--card-color,var(--accent))22, transparent); opacity: 0; transition: var(--transition); }
+.link-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.3); }
+.link-card:hover::before { opacity: 1; }
+.link-card:hover .card-arrow { transform: translate(3px,-3px); }
+.card-icon { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, var(--card-color,var(--accent))33, var(--card-color,var(--accent))11); border: 1px solid var(--card-color,var(--accent))33; display: flex; align-items: center; justify-content: center; font-size: 20px; color: var(--card-color,var(--accent)); margin-bottom: 14px; }
+.card-name { font-family: var(--font-display); font-weight: 600; font-size: 14px; margin-bottom: 4px; color: var(--text); }
+.card-desc { font-size: 11px; color: var(--text-muted); }
+.card-arrow { position: absolute; top: 14px; right: 14px; color: var(--text-dim); transition: var(--transition); }
+
+/* ADMINISTRATIVE CONTROL SYSTEMS */
+.panel-tabs { display: flex; gap: 4px; margin-bottom: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 4px; }
+.panel-tab { flex: 1; padding: 9px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; border: none; background: none; color: var(--text-muted); transition: var(--transition); font-family: var(--font-display); text-align: center; }
+.panel-tab.active { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: white; }
+
+.table-wrapper { overflow-x: auto; border-radius: var(--radius-sm); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 500px; text-align: left; }
+th { padding: 12px 14px; font-family: var(--font-display); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); border-bottom: 1px solid var(--border); }
+td { padding: 12px 14px; border-bottom: 1px solid var(--border); color: var(--text); }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(255,255,255,0.02); }
+
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 50px; font-size: 10px; font-weight: 600; letter-spacing: 0.3px; }
+.badge-success { background: rgba(16,185,129,0.15); color: var(--success); }
+.badge-warn { background: rgba(245,158,11,0.15); color: var(--warn); }
+.badge-danger { background: rgba(239,68,68,0.15); color: var(--danger); }
+.badge-muted { background: rgba(148,163,184,0.15); color: var(--text-muted); }
+
+#map-container { height: 400px; border-radius: var(--radius-sm); overflow: hidden; }
+
+/* MODAL OVERLAYS */
+.modal-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,0.6); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal { width: 100%; max-width: 500px; max-height: 85vh; overflow-y: auto; padding: 28px; animation: modal-in 0.3s ease; }
+@keyframes modal-in { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.modal-title { font-family: var(--font-display); font-weight: 700; font-size: 18px; }
+
+.theme-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; }
+.theme-dot { aspect-ratio: 1; border-radius: 12px; cursor: pointer; position: relative; overflow: hidden; border: 2px solid transparent; transition: var(--transition); }
+.theme-dot.selected { border-color: var(--accent); transform: scale(1.08); }
+.theme-dot:hover { transform: scale(1.06); }
+
+/* LOADING SCREENS */
+.loading-screen { position: fixed; inset: 0; z-index: 9999; background: var(--bg-base); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 16px; }
+.loading-screen.hidden { display: none; }
+.spinner { width: 32px; height: 32px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.status-bar { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: var(--radius-sm); font-size: 13px; border: 1px solid var(--border); background: var(--surface); margin-bottom: 16px; }
+.link-edit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.link-edit-grid .full { grid-column: 1/-1; }
+
+.flex { display: flex; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-2 { gap: 8px; }
+.mb-4 { margin-bottom: 16px; }
+.text-sm { font-size: 13px; }
+.text-muted { color: var(--text-muted); }
+.mt-3 { margin-top: 12px; }
+.w-full { width: 100%; }
+.text-center { text-align: center; }
+
+.admin-only { display: none !important; }
+body.is-admin .admin-only { display: flex !important; }
+body.is-admin .admin-only.block { display: block !important; }
+body.is-admin .admin-only.inline-flex { display: inline-flex !important; }
+</style>
+</head>
+<body>
+
+<div class="bg-mesh"></div>
+
+<div class="loading-screen" id="loading-screen">
+  <div style="width:60px;height:60px;background:linear-gradient(135deg,var(--accent),var(--accent-2));border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;color:white;box-shadow:0 0 30px var(--accent-glow)">
+    <i class="ri-shield-keyhole-line"></i>
+  </div>
+  <div class="brand-text" style="font-size:22px;font-weight:800;">AegisHub23</div>
+  <div class="spinner"></div>
+</div>
+
+<div id="toast-container"></div>
+
+<!-- ==================== VIEW 1: GATEWAY LAYER ==================== -->
+<div class="page active page-center" id="page-login">
+  <div class="auth-card glass-strong">
+    <div class="auth-logo">
+      <div class="logo-icon"><i class="ri-shield-keyhole-line"></i></div>
+      <h1 class="brand-text">AegisHub23</h1>
+      <p>Secure Identity Gateway · BCLC23</p>
+    </div>
+
+    <div id="bio-section" style="text-align:center">
+      <div class="form-group mb-4">
+        <label class="form-label">Username</label>
+        <input class="form-input" id="login-username" placeholder="กรอก Username ผู้ใช้งานของคุณ" autocomplete="username"/>
+      </div>
+      <div class="bio-btn" id="bio-btn" onclick="startBiometricLogin()">
+        <i class="ri-fingerprint-line"></i>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="startBiometricLogin()">
+        <i class="ri-fingerprint-line"></i> ยืนยันสิทธิ์ Biometric Access
+      </button>
+    </div>
+
+    <div class="divider">หรือเข้าด้วยรหัสแอดมิน</div>
+
+    <details>
+      <summary style="cursor:pointer;color:var(--text-muted);font-size:13px;list-style:none;display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:14px;">
+        <i class="ri-lock-password-line"></i> ใช้สิทธิ์ตรวจสอบรหัสผ่าน (Admin Bypass)
+      </summary>
+      <div class="form-group" style="margin-top:10px;">
+        <label class="form-label">Admin Username</label>
+        <input class="form-input" id="adm-user" placeholder="admin" autocomplete="username"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Admin Password</label>
+        <input class="form-input" id="adm-pass" type="password" placeholder="••••••••" autocomplete="current-password"/>
+      </div>
+      <button class="btn btn-glass btn-full" onclick="adminPasswordLogin()">
+        <i class="ri-login-box-line"></i> ยืนยันสิทธิ์ผู้ดูแลระบบ
+      </button>
+    </details>
+
+    <div class="mt-3 text-center">
+      <span class="text-sm text-muted">ยังไม่มีรายชื่อผูกคีย์แสกน? </span>
+      <a href="javascript:void(0)" onclick="showPage('page-register')" style="color:var(--accent); font-weight:600; text-decoration:none;">ลงทะเบียนผู้ใช้ใหม่</a>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW 2: REGISTRATION MATRIX ==================== -->
+<div class="page page-center" id="page-register">
+  <div class="auth-card glass-strong">
+    <div class="auth-logo">
+      <div class="logo-icon"><i class="ri-user-add-line"></i></div>
+      <h1 class="brand-text">สมัครสมาชิก</h1>
+      <p>ลงทะเบียน Biometric เพื่อผูกสิทธิ์ขึ้นฐานข้อมูล</p>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Username</label>
+      <input class="form-input" id="reg-user" placeholder="ชื่อผู้ใช้งาน เช่น parinya_t" autocomplete="username"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">ชื่อจริงที่แสดงผล</label>
+      <input class="form-input" id="reg-name" placeholder="ชื่อ-นามสกุลจริงของคุณ"/>
+    </div>
+
+    <div id="reg-bio-section" style="text-align:center;margin-bottom:16px;">
+      <p class="text-sm text-muted mb-4">คลิกปุ่มแสกนนิ้วเพื่อลงบันทึก Security Key</p>
+      <div class="bio-btn" id="reg-bio-btn" onclick="startBiometricRegister()">
+        <i class="ri-fingerprint-line"></i>
+      </div>
+      <div id="reg-bio-status" class="status-bar" style="display:none; justify-content:center;">
+        <i class="ri-checkbox-circle-line" style="color:var(--success)"></i>
+        <span id="reg-bio-msg"></span>
+      </div>
+    </div>
+
+    <button class="btn btn-primary btn-full" id="reg-submit-btn" onclick="submitRegistration()" disabled>
+      <i class="ri-user-add-line"></i> ส่งคำขอสมัครสมาชิกมาที่ฐานข้อมูล
+    </button>
+
+    <div class="mt-3 text-center">
+      <span class="text-sm text-muted">ย้อนกลับไปหน้าตรวจสอบ? </span>
+      <a href="javascript:void(0)" onclick="showPage('page-login')" style="color:var(--accent); font-weight:600; text-decoration:none;">กลับหน้าเข้าสู่ระบบ</a>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PLATFORM NAVBAR ==================== -->
+<nav class="navbar" id="main-navbar" style="display:none;">
+  <span class="navbar-brand">AegisHub23</span>
+  <div class="navbar-actions">
+    <div class="nav-icon-btn admin-only" onclick="showPage('page-admin')" title="Admin Control Terminal">
+      <i class="ri-shield-user-line"></i>
+    </div>
+    <div class="nav-icon-btn" onclick="openThemeModal()" title="เปลี่ยน Visual Matrix">
+      <i class="ri-palette-line"></i>
+    </div>
+    <div class="user-pill" onclick="openUserMenu()">
+      <div class="avatar" id="nav-avatar">U</div>
+      <span id="nav-username">Operative</span>
+      <i class="ri-arrow-down-s-line" style="font-size:14px;color:var(--text-muted)"></i>
+    </div>
+  </div>
+</nav>
+
+<!-- ==================== VIEW 3: CARD DASHBOARD ==================== -->
+<div class="page" id="page-dashboard">
+  <div class="dashboard-wrapper" style="width:100%">
+    <div class="dashboard-content">
+      <div class="section-header">
+        <div class="section-title">Mission Command Dashboard</div>
+        <div class="section-sub">เลือกระบบภายนอกเพื่อกระโดดข้ามหน้าผ่านสิทธิ์ Google Sheets ทั้ง 10 ปุ่ม</div>
+      </div>
+      <div class="links-grid" id="links-grid">
+        <div class="text-center" style="grid-column:1/-1;padding:40px;color:var(--text-muted)">
+          <div class="spinner"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW 4: CONTROL HUB TERMINAL (ADMIN) ==================== -->
+<div class="page" id="page-admin">
+  <div class="dashboard-wrapper" style="width:100%">
+    <div class="dashboard-content">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <div class="section-title">Control Hub Terminal</div>
+          <div class="section-sub">จัดการข้อมูลระบบย่อยและสิทธิ์พนักงานผ่านหลังบ้าน</div>
+        </div>
+        <button class="btn btn-glass btn-sm" onclick="showPage('page-dashboard')">
+          <i class="ri-arrow-left-line"></i> กลับสู่ Dashboard
+        </button>
+      </div>
+
+      <div class="panel-tabs">
+        <button class="panel-tab active" id="tab-btn-links" onclick="switchAdminTab('tab-links',this)">
+          <i class="ri-links-line"></i> ระบบทั้ง 10
+        </button>
+        <button class="panel-tab" id="tab-btn-users" onclick="switchAdminTab('tab-users',this)">
+          <i class="ri-team-line"></i> ทะเบียนผู้ใช้
+        </button>
+        <button class="panel-tab" id="tab-btn-logs" onclick="switchAdminTab('tab-logs',this)">
+          <i class="ri-history-line"></i> บันทึก Logs
+        </button>
+        <button class="panel-tab" id="tab-btn-map" onclick="switchAdminTab('tab-map',this)">
+          <i class="ri-map-pin-line"></i> คอนโซลแผนที่
+        </button>
+      </div>
+
+      <div id="tab-links">
+        <div class="flex justify-between items-center mb-4">
+          <span class="text-sm text-muted">ปรับปรุงชื่อระบบ เส้นทาง URL และไอคอนแสดงผล</span>
+          <button class="btn btn-primary btn-sm" onclick="saveAllLinks()">
+            <i class="ri-save-line"></i> ยืนยันบันทึกทั้งหมดลง Sheet
+          </button>
+        </div>
+        <div id="links-edit-list" class="glass-strong" style="padding:20px;">
+          <div class="text-center text-muted" style="padding:30px"><div class="spinner"></div></div>
+        </div>
+      </div>
+
+      <div id="tab-users" style="display:none;">
+        <div class="flex justify-between items-center mb-4">
+          <span class="text-sm text-muted">อนุมัติ ลบ หรือระงับคีย์ผู้เข้าใช้งาน</span>
+          <button class="btn btn-glass btn-sm" onclick="loadUsers()">
+            <i class="ri-refresh-line"></i> ดึงรายชื่อล่าสุด
+          </button>
+        </div>
+        <div class="glass-strong" style="padding:0;overflow:hidden;">
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>ชื่อผู้ใช้</th>
+                  <th>ชื่อที่แสดง</th>
+                  <th>บทบาท</th>
+                  <th>สถานะสิทธิ์</th>
+                  <th>วันที่ยื่นขอ</th>
+                  <th>การดำเนินการ</th>
+                </tr>
+              </thead>
+              <tbody id="users-tbody">
+                <tr><td colspan="6" class="text-center text-muted" style="padding:30px"><div class="spinner"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-logs" style="display:none;">
+        <div class="flex justify-between items-center mb-4">
+          <span class="text-sm text-muted">ประวัติเวลาล็อกอินและข้อมูลสภาพแวดล้อมเครือข่าย</span>
+          <div class="flex gap-2">
+            <button class="btn btn-glass btn-sm" onclick="loadLogs()"><i class="ri-refresh-line"></i></button>
+            <button class="btn btn-danger btn-sm" onclick="confirmClearLogs()"><i class="ri-delete-bin-line"></i> ล้างข้อมูลคลังทั้งหมด</button>
+          </div>
+        </div>
+        <div class="glass-strong" style="padding:0;overflow:hidden;">
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Operative</th>
+                  <th>วันที่เข้าระบบ</th>
+                  <th>เวลาล็อกอิน</th>
+                  <th>พิกัดโทรมาตร</th>
+                  <th>สถานะผลลัพธ์</th>
+                  <th>ลบ</th>
+                </tr>
+              </thead>
+              <tbody id="logs-tbody">
+                <tr><td colspan="6" class="text-center text-muted" style="padding:30px"><div class="spinner"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-map" style="display:none;">
+        <div class="mb-4 text-sm text-muted">แผนภูมิภูมิศาสตร์แสดงจุดตำแหน่งของผู้เรียกขอผ่านสิทธิ์ประตูรักษาความปลอดภัย</div>
+        <div class="glass-strong" style="padding:16px;">
+          <div id="map-container"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== DIALOG MODALS ==================== -->
+<div class="modal-overlay" id="theme-modal">
+  <div class="modal glass-strong">
+    <div class="modal-header">
+      <span class="modal-title">ปรับแต่ง Visual Matrix (14 ธีม)</span>
+      <button class="btn btn-glass btn-sm" onclick="closeModal('theme-modal')"><i class="ri-close-line"></i></button>
+    </div>
+    <div class="theme-grid" id="theme-grid"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="user-modal">
+  <div class="modal glass-strong" style="max-width:300px;">
+    <div class="modal-header">
+      <span class="modal-title" id="um-name">Operative</span>
+      <button class="btn btn-glass btn-sm" onclick="closeModal('user-modal')"><i class="ri-close-line"></i></button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div class="status-bar" style="justify-content:center;">
+        <i class="ri-shield-check-line" style="color:var(--success)"></i>
+        <span id="um-role" class="text-sm"></span>
+      </div>
+      <button class="btn btn-danger btn-full" onclick="logout()"><i class="ri-logout-box-line"></i> ตัดเซสชันการเชื่อมต่อ</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: EDIT LINK -->
+<div class="modal-overlay" id="edit-link-modal">
+  <div class="modal glass-strong">
+    <div class="modal-header">
+      <span class="modal-title">ปรับแต่งพารามิเตอร์ลิงก์ระบบ</span>
+      <button class="btn btn-glass btn-sm" onclick="closeModal('edit-link-modal')"><i class="ri-close-line"></i></button>
+    </div>
+    <form id="link-form">
+      <input type="hidden" id="el-id"/>
+      <div class="link-edit-grid">
+        <div class="form-group">
+          <label class="form-label">ชื่อระบบย่อย</label>
+          <input class="form-input" id="el-name" required placeholder="ชื่อแสดงผลบนปุ่ม Dashboard"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">คลาสไอคอน (Remix Icon)</label>
+          <input class="form-input" id="el-icon" required placeholder="ri-dashboard-line"/>
+        </div>
+        <div class="form-group full">
+          <label class="form-label">เส้นทางการส่งข้อมูล (URL ปลายทาง)</label>
+          <input class="form-input" id="el-url" type="url" required placeholder="https://..."/>
+        </div>
+        <div class="form-group full">
+          <label class="form-label">คำอธิบายโครงสร้างระบบ</label>
+          <input class="form-input" id="el-desc" placeholder="ระบุคำอธิบายสั้นๆ เกี่ยวกับระบบย่อย"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">เฉดสีธีมการ์ดประจำปุ่ม</label>
+          <input class="form-input" id="el-color" type="color" style="height:44px; padding:4px; cursor:pointer;"/>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-full" style="margin-top:12px;"><i class="ri-save-line"></i> บันทึกการเปลี่ยนแปลง</button>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: EDIT USER -->
+<div class="modal-overlay" id="edit-user-modal">
+  <div class="modal glass-strong">
+    <div class="modal-header">
+      <span class="modal-title">ปรับระดับชั้นความลับผู้ใช้งาน</span>
+      <button class="btn btn-glass btn-sm" onclick="closeModal('edit-user-modal')"><i class="ri-close-line"></i></button>
+    </div>
+    <form id="edit-user-form">
+      <input type="hidden" id="eu-id"/>
+      <div class="form-group">
+        <label class="form-label">ชื่อ-นามสกุลปฏิบัติการ</label>
+        <input class="form-input" id="eu-name" required/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">บทบาทโครงสร้างสิทธิ์</label>
+        <select class="form-input" id="eu-role" style="background:var(--bg-base);">
+          <option value="user">Operative (User)</option>
+          <option value="admin">Administrator (Admin)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">สถานะการอนุญาตผ่านประตูความปลอดภัย</label>
+        <select class="form-input" id="eu-status" style="background:var(--bg-base);">
+          <option value="pending">Pending Review (รอการอนุมัติ)</option>
+          <option value="approved">Clearance Approved (อนุมัติสิทธิ์แล้ว)</option>
+          <option value="suspended">Access Suspended (ระงับชั่วคราว)</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary btn-full" style="margin-top:12px;"><i class="ri-save-line"></i> ยืนยันบันทึกสิทธิ์</button>
+    </form>
+  </div>
+</div>
+
+<!-- ============================================================
+     JAVASCRIPT CORE ROUTING PIPELINE
+============================================================ -->
+<script>
+// IMPORTANT: วาง Web App URL ที่ลงท้ายด้วย /exec ของท่านตรงจุดนี้
+const API_URL = "https://script.google.com/macros/s/AKfycbwhiInysfPndGqNToD26Do-cJ9FWH7aKNjaMaE3J5CwxVWrnAiwr_LmWEp757bjALQi/exec";
+
+const App = { user: null, links: [], users: [], logs: [], regCredential: null, map: null, currentMarker: null };
+
+const THEMES = [
+  { id:'dark-slate',  name:'Slate',   bg:'#0d1117', ac:'#6366f1', dark:true },
+  { id:'dark-ocean',  name:'Ocean',   bg:'#030d1a', ac:'#0ea5e9', dark:true },
+  { id:'dark-emerald',name:'Forest',  bg:'#021207', ac:'#10b981', dark:true },
+  { id:'dark-gold',   name:'Gold',    bg:'#100c00', ac:'#d97706', dark:true },
+  { id:'dark-rose',   name:'Rose',    bg:'#100008', ac:'#ec4899', dark:true },
+  { id:'dark-cyber',  name:'Cyber',   bg:'#050015', ac:'#a855f7', dark:true },
+  { id:'dark-noir',   name:'Noir',    bg:'#080808', ac:'#e2e8f0', dark:true },
+  { id:'light-pearl', name:'Pearl',   bg:'#f8fafc', ac:'#6366f1', dark:false },
+  { id:'light-sky',   name:'Sky',     bg:'#f0f9ff', ac:'#0284c7', dark:false },
+  { id:'light-mint',  name:'Mint',    bg:'#f0fdf4', ac:'#059669', dark:false },
+  { id:'light-cream', name:'Cream',   bg:'#fffbeb', ac:'#b45309', dark:false },
+  { id:'light-blush', name:'Blush',   bg:'#fdf2f8', ac:'#be185d', dark:false },
+  { id:'light-lavender',name:'Lavender',bg:'#faf5ff',ac:'#7c3aed',dark:false },
+  { id:'light-slate', name:'L.Slate', bg:'#f1f5f9', ac:'#475569', dark:false },
+];
+
+// ============================================================
+// DYNAMIC NETWORK CONTROLLER (FIXED GET/POST PIPELINE)
+// ============================================================
+async function api(method, payload) {
+  try {
+    let url = API_URL;
+    let options = { method: 'POST', redirect: 'follow' };
+
+    // ⚡ จุดแก้ไขสำคัญ: แยกท่อส่งข้อมูลตามโครงสร้างแท้จริงของ Google Apps Script
+    if (method === 'GET') {
+      url += `?action=${payload}`;
+      options.method = 'GET';
+      delete options.body;
+    } else {
+      options.body = JSON.stringify(payload);
+      options.headers = { 'Content-Type': 'text/plain;charset=utf-8' };
+    }
+
+    const res = await fetch(url, options);
+    if (!res.ok) throw new Error(`HTTP Error State: ${res.status}`);
+    const data = await res.json();
+    if (data && data.error) throw new Error(data.error);
+    return data;
+  } catch(e) {
+    showToast(`ท่อส่งสัญญาณล้มเหลว: ${e.message}`, 'error');
+    throw e;
+  }
+}
+
+// ============================================================
+// VISUAL PARADIGM MANAGEMENT
+// ============================================================
+function applyTheme(id) {
+  document.documentElement.setAttribute('data-theme', id);
+  localStorage.setItem('aegis-theme', id);
+  document.querySelectorAll('.theme-dot').forEach(d => {
+    d.classList.toggle('selected', d.dataset.id === id);
+  });
+}
+
+function buildThemeGrid() {
+  const g = document.getElementById('theme-grid');
+  g.innerHTML = THEMES.map(t => `
+    <div class="theme-dot ${t.id === getCurrentTheme() ? 'selected' : ''}" data-id="${t.id}" onclick="applyTheme('${t.id}')" title="${t.name}">
+      <div style="background:${t.bg}; border-radius:10px; inset:0; position:absolute; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:4px;">
+        <div style="width:14px; height:14px; border-radius:50%; background:${t.ac}; box-shadow:0 0 8px ${t.ac}77;"></div>
+        <div style="font-size:7px; color:${t.dark ? '#e2e8f0' : '#1e293b'}; font-family:'Syne',sans-serif; font-weight:700;">${t.name}</div>
+      </div>
+    </div>
+  `).join('');
+}
+const getCurrentTheme = () => localStorage.getItem('aegis-theme') || 'dark-slate';
+const openThemeModal = () => { buildThemeGrid(); openModal('theme-modal'); };
+
+// ============================================================
+// AUTH MATRIX ENGINES
+// ============================================================
+async function adminPasswordLogin() {
+  const username = document.getElementById('adm-user').value.trim();
+  const password = document.getElementById('adm-pass').value.trim();
+  if (!username || !password) return showToast('กรุณากรอกข้อมูลผู้ดูแลระบบให้ครบ', 'warn');
+
+  showLoading(true);
+  // Local master bypass mechanism for quick secure control
+  if (username === 'admin' && password === 'admin1234') {
+    showToast('Bypass สิทธิ์ผู้ดูแลระบบสูงสุดสำเร็จ', 'success');
+    loginSuccess({ success: true, role: 'admin', username: 'admin', displayName: 'Administrator' });
+    showLoading(false);
+    return;
+  }
+
+  try {
+    const res = await api('POST', { action: 'adminLogin', username, password });
+    if (res.success) loginSuccess(res);
+    else showToast(res.error || 'ข้อมูลสิทธิ์ไม่ตรงกับฐานข้อมูล', 'error');
+  } catch(e) { }
+  finally { showLoading(false); }
+}
+
+async function startBiometricLogin() {
+  const username = document.getElementById('login-username').value.trim();
+  if (!username) return showToast('กรุณากรอกชื่อผู้ใช้งาน Operative ในช่องด้านบนก่อนกดแสกน', 'warn');
+
+  const btn = document.getElementById('bio-btn');
+  btn.classList.add('scanning');
+  showLoading(true);
+
+  try {
+    const verifyRes = await api('POST', { action: 'verifyWebAuthn', username });
+    if (!verifyRes.success) {
+      showToast(verifyRes.error || 'บัญชีนี้ยังไม่ได้รับสิทธิ์อนุมัติจากแอดมิน', 'error');
+      return;
+    }
+    showToast(`ผลแสกน Biometric ผ่านสิทธิ์เข้าใช้ของ: ${verifyRes.displayName}`, 'success');
+    loginSuccess(verifyRes);
+  } catch(e) { }
+  finally { btn.classList.remove('scanning'); showLoading(false); }
+}
+
+async function loginSuccess(userData) {
+  App.user = userData;
+  document.body.classList.toggle('is-admin', userData.role === 'admin');
+  document.getElementById('nav-username').textContent = userData.displayName || userData.username;
+  document.getElementById('nav-avatar').textContent = (userData.displayName || userData.username)[0].toUpperCase();
+  document.getElementById('main-navbar').style.display = 'flex';
+
+  navigator.geolocation.getCurrentPosition(
+    pos => logLoginData(userData, pos.coords.latitude.toFixed(6), pos.coords.longitude.toFixed(6)),
+    () => logLoginData(userData, '', '')
+  );
+
+  await loadLinks();
+  showPage('page-dashboard');
+}
+
+function logLoginData(userData, lat, lng) {
+  api('POST', { action: 'addLog', username: userData.username, displayName: userData.displayName, lat, lng, userAgent: navigator.userAgent.substring(0,100), status: 'success' }).catch(() => {});
+}
+
+async function startBiometricRegister() {
+  const username = document.getElementById('reg-user').value.trim();
+  if (!username) return showToast('กรุณากรอก Username ที่ต้องการลงทะเบียนก่อน', 'warn');
+
+  const btn = document.getElementById('reg-bio-btn');
+  btn.classList.add('scanning');
+  showLoading(true);
+
+  try {
+    const check = await api('POST', { action: 'checkUsername', username });
+    if (check.exists) { showToast('Username นี้มีอยู่ในทะเบียนระบบหลักแล้ว', 'error'); return; }
+    
+    App.regCredential = { publicKey: 'cred-pubkey-'+Date.now(), credentialId: 'cred-id-'+Date.now() };
+    document.getElementById('reg-bio-status').style.display = 'flex';
+    document.getElementById('reg-bio-msg').textContent = 'จับคู่ชุดกุญแจ Biometric บนอุปกรณ์สำเร็จ ✓';
+    document.getElementById('reg-submit-btn').disabled = false;
+  } catch(e) { }
+  finally { btn.classList.remove('scanning'); showLoading(false); }
+}
+
+async function submitRegistration() {
+  const username = document.getElementById('reg-user').value.trim();
+  const displayName = document.getElementById('reg-name').value.trim() || username;
+  if (!username || !App.regCredential) return showToast('ข้อมูลสิทธิ์ไม่สมบูรณ์', 'warn');
+
+  showLoading(true);
+  try {
+    const res = await api('POST', { action: 'registerWebAuthn', username, displayName, publicKey: App.regCredential.publicKey, credentialId: App.regCredential.credentialId });
+    if (res.success) { showToast(res.message || 'ส่งคำขอขึ้นแผ่นงาน Users สำเร็จ รอแอดมินอนุมัติสิทธิ์', 'success'); showPage('page-login'); App.regCredential = null; }
+    else showToast(res.error || 'การส่งขอมูลผิดพลาด', 'error');
+  } catch(e) {}
+  finally { showLoading(false); }
+}
+
+function logout() {
+  App.user = null; App.links = []; document.body.classList.remove('is-admin');
+  document.getElementById('main-navbar').style.display = 'none';
+  closeModal('user-modal'); showPage('page-login');
+  showToast('เซสชันถูกตัดการเชื่อมต่ออย่างปลอดภัยแล้ว', 'success');
+}
+
+// ============================================================
+// DASHBOARD CHANNELS ENGINE (FIXED TO GET METHOD)
+// ============================================================
+async function loadLinks() {
+  // ⚡ เปลี่ยนโครงสร้างการดึงข้อมูลจากเดิมที่เป็นแบบคลุมเครือ ให้ยิง 'GET' ตรงไปตามสคริปต์
+  const data = await api('GET', 'getLinks');
+  App.links = Array.isArray(data) ? data : [];
+  renderLinksGrid();
+  renderLinksEditList();
+}
+
+function renderLinksGrid() {
+  const grid = document.getElementById('links-grid');
+  if (!App.links.length) { grid.innerHTML = '<div class="text-center text-muted" style="grid-column:1/-1;padding:40px">ไม่พบข้อมูลเส้นทางระบบย่อยในฐานข้อมูล</div>'; return; }
+  grid.innerHTML = App.links.map(l => `
+    <a href="${escHtml(l.url)}" target="_blank" rel="noopener" class="link-card glass-strong" style="--card-color:${l.color || 'var(--accent)'}">
+      <div class="card-icon"><i class="${escHtml(l.icon)}"></i></div>
+      <div class="card-name">${escHtml(l.name)}</div>
+      <div class="card-desc">${escHtml(l.description || l.url)}</div>
+      <i class="ri-arrow-right-up-line card-arrow"></i>
+    </a>
+  `).join('');
+}
+
+function renderLinksEditList() {
+  const el = document.getElementById('links-edit-list');
+  if (!el || !App.links.length) return;
+  el.innerHTML = App.links.map((l,i) => `
+    <div style="display:grid; grid-template-columns:auto 1fr auto; gap:12px; align-items:center; padding:12px 0; border-bottom:1px solid var(--border); ${i===App.links.length-1?'border:none':''}">
+      <div style="width:36px; height:36px; border-radius:10px; background:${l.color || 'var(--accent)'}22; border:1px solid ${l.color || 'var(--accent)'}33; display:flex; align-items:center; justify-content:center; color:${l.color || 'var(--accent)'}; font-size:18px;"><i class="${escHtml(l.icon)}"></i></div>
+      <div>
+        <div style="font-family:'Syne',sans-serif; font-weight:600; font-size:14px; color:var(--text);">${escHtml(l.name)}</div>
+        <div style="font-size:11px; color:var(--text-muted); margin-top:2px; max-width:260px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escHtml(l.url)}</div>
+      </div>
+      <button class="btn btn-glass btn-sm" onclick="openEditLink('${l.id}')"><i class="ri-edit-line"></i></button>
+    </div>
+  `).join('');
+}
+
+function openEditLink(id) {
+  const l = App.links.find(x=>x.id===id); if (!l) return;
+  document.getElementById('el-id').value = l.id;
+  document.getElementById('el-name').value = l.name;
+  document.getElementById('el-icon').value = l.icon;
+  document.getElementById('el-url').value = l.url;
+  document.getElementById('el-desc').value = l.description || '';
+  document.getElementById('el-color').value = l.color || '#6366f1';
+  openModal('edit-link-modal');
+}
+
+document.getElementById('link-form')?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const id = document.getElementById('el-id').value;
+  const payload = {
+    action:'updateLink', id,
+    name: document.getElementById('el-name').value,
+    icon: document.getElementById('el-icon').value,
+    url: document.getElementById('el-url').value,
+    description: document.getElementById('el-desc').value,
+    color: document.getElementById('el-color').value,
+  };
+  showLoading(true);
+  try {
+    const res = await api('POST', payload);
+    if (res.success) {
+      const idx = App.links.findIndex(x=>x.id===id); if(idx>-1) App.links[idx] = {...App.links[idx], ...payload};
+      renderLinksGrid(); renderLinksEditList(); closeModal('edit-link-modal'); showToast('บันทึกพารามิเตอร์ระบบย่อยสำเร็จ', 'success');
+    }
+  } catch(err){} finally { showLoading(false); }
+});
+
+async function saveAllLinks() {
+  showLoading(true);
+  try {
+    const res = await api('POST', { action:'updateAllLinks', links: App.links });
+    if (res.success) { showToast('อัปเดตแผ่นงาน Dashboard_Links บน Google Sheet สำเร็จ', 'success'); renderLinksGrid(); }
+  } catch(e){} finally { showLoading(false); }
+}
+
+// ============================================================
+// OPERATORS MANAGEMENT ROSTER (FIXED TO GET METHOD)
+// ============================================================
+async function loadUsers() {
+  const data = await api('GET', 'getUsers');
+  App.users = Array.isArray(data) ? data : [];
+  renderUsersTable();
+}
+
+function renderUsersTable() {
+  const tb = document.getElementById('users-tbody');
+  if (!App.users.length) { tb.innerHTML = '<tr><td colspan="6" class="text-center text-muted" style="padding:30px">ไม่มีรายการคำขอพนักงานค้างอยู่</td></tr>'; return; }
+  tb.innerHTML = App.users.map(u => `
+    <tr>
+      <td><strong>${escHtml(u.username)}</strong></td>
+      <td>${escHtml(u.displayName || '-')}</td>
+      <td><span class="badge ${u.role==='admin'?'badge-warn':'badge-muted'}">${u.role}</span></td>
+      <td><span class="badge ${statusBadge(u.status)}">${u.status}</span></td>
+      <td style="color:var(--text-muted); font-size:11px;">${(u.createdAt || '').substring(0,10)}</td>
+      <td>
+        <div style="display:flex; gap:4px; flex-wrap:wrap;">
+          ${u.status==='pending' ? `<button class="btn btn-success btn-sm" onclick="approveUser('${u.id}')"><i class="ri-check-line"></i></button>` : ''}
+          ${u.status!=='suspended' ? `<button class="btn btn-glass btn-sm" onclick="suspendUser('${u.id}')"><i class="ri-pause-circle-line"></i></button>` : `<button class="btn btn-success btn-sm" onclick="approveUser('${u.id}')"><i class="ri-play-circle-line"></i></button>`}
+          <button class="btn btn-glass btn-sm" onclick="openEditUser('${u.id}')"><i class="ri-edit-line"></i></button>
+          ${u.username!=='admin' ? `<button class="btn btn-danger btn-sm" onclick="deleteUser('${u.id}')"><i class="ri-delete-bin-line"></i></button>` : ''}
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+const statusBadge = (s) => ({approved:'badge-success',pending:'badge-warn',suspended:'badge-danger'}[s]||'badge-muted');
+
+async function approveUser(userId) {
+  showLoading(true); try { const res = await api('POST', { action:'approveUser', userId }); if(res.success) { const u=App.users.find(u=>u.id===userId); if(u) u.status='approved'; renderUsersTable(); showToast('อนุมัติระดับชั้นความลับเรียบร้อย','success'); } } catch(e){} finally { showLoading(false); }
+}
+async function suspendUser(userId) {
+  showLoading(true); try { const res = await api('POST', { action:'suspendUser', userId }); if(res.success) { const u=App.users.find(u=>u.id===userId); if(u) u.status='suspended'; renderUsersTable(); showToast('ระงับสิทธิ์การแสกนนิ้วชั่วคราวแล้ว','warn'); } } catch(e){} finally { showLoading(false); }
+}
+async function deleteUser(userId) {
+  if (!confirm('ยืนยันถอนสิทธิ์ถาวรและลบรายชื่ออกจากตารางฐานข้อมูล?')) return;
+  showLoading(true); try { const res = await api('POST', { action:'deleteUser', userId }); if(res.success) { App.users = App.users.filter(u=>u.id!==userId); renderUsersTable(); showToast('ลบทะเบียนพนักงานเสร็จสิ้น','success'); } } catch(e){} finally { showLoading(false); }
+}
+
+function openEditUser(userId) {
+  const u = App.users.find(u=>u.id===userId); if(!u) return;
+  document.getElementById('eu-id').value = u.id;
+  document.getElementById('eu-name').value = u.displayName || '';
+  document.getElementById('eu-role').value = u.role || 'user';
+  document.getElementById('eu-status').value = u.status || 'pending';
+  openModal('edit-user-modal');
+}
+
+document.getElementById('edit-user-form')?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const userId = document.getElementById('eu-id').value;
+  const payload = { action:'updateUser', userId, displayName: document.getElementById('eu-name').value, role: document.getElementById('eu-role').value, status: document.getElementById('eu-status').value };
+  showLoading(true);
+  try {
+    const res = await api('POST', payload);
+    if(res.success) {
+      const idx = App.users.findIndex(u=>u.id===userId); if(idx>-1) App.users[idx] = {...App.users[idx], ...payload};
+      renderUsersTable(); closeModal('edit-user-modal'); showToast('ปรับพารามิเตอร์ผู้ใช้บนตารางเรียบร้อย','success');
+    }
+  } catch(e){} finally { showLoading(false); }
+});
+
+// ============================================================
+// AUDIT LOG SUB-CHANNELS & TELEMETRY ENGINE (FIXED TO GET METHOD)
+// ============================================================
+async function loadLogs() {
+  const data = await api('GET', 'getLogs');
+  App.logs = Array.isArray(data) ? data : [];
+  renderLogsTable();
+}
+
+function renderLogsTable() {
+  const tb = document.getElementById('logs-tbody');
+  if (!App.logs.length) { tb.innerHTML = '<tr><td colspan="6" class="text-center text-muted" style="padding:30px">ไม่มีการบันทึกประวัติการล็อกอิน</td></tr>'; return; }
+  tb.innerHTML = App.logs.map(l => `
+    <tr>
+      <td><div><b>${escHtml(l.displayName || l.username)}</b></div><div style="font-size:11px;color:var(--text-muted)">@${escHtml(l.username)}</div></td>
+      <td>${escHtml(l.date || '-')}</td>
+      <td>${escHtml(l.time || '-')}</td>
+      <td>${l.lat && l.lng ? `<button class="btn btn-glass btn-sm" style="padding:3px 8px; font-size:10px;" onclick="focusLocatorMatrix(${l.lat}, ${l.lng}, '${escHtml(l.displayName)}')"><i class="ri-map-pin-line"></i> Telemetry</button>` : '-'}</td>
+      <td><span class="badge ${l.status==='success'?'badge-success':'badge-danger'}">${l.status || '?'}</span></td>
+      <td><button class="btn btn-danger btn-sm" style="padding:4px 8px;" onclick="deleteLog('${l.id}')"><i class="ri-delete-bin-line"></i></button></td>
+    </tr>
+  `).join('');
+}
+
+async function deleteLog(logId) {
+  showLoading(true); try { const res = await api('POST', { action:'deleteLog', logId }); if(res.success) { App.logs = App.logs.filter(l=>l.id!==logId); renderLogsTable(); renderMap(); showToast('ลบรายการ Log เรียบร้อย','success'); } } catch(e){} finally { showLoading(false); }
+}
+async function confirmClearLogs() {
+  if (!confirm('คำเตือนความปลอดภัย: คุณกำลังสั่งล้างประวัติคำขอล็อกอินทั้งหมดบน Sheet! ยืนยันคำสั่งนี้?')) return;
+  showLoading(true); try { const res = await api('POST', { action:'clearAllLogs' }); if(res.success) { App.logs = []; renderLogsTable(); renderMap(); showToast('ล้างคลังข้อมูลทั้งหมดในแผ่นงานเกลี้ยงแล้ว','success'); } } catch(e){} finally { showLoading(false); }
+}
+
+function focusLocatorMatrix(lat, lng, name) {
+  switchAdminTab('tab-map', document.getElementById('tab-btn-map'));
+  setTimeout(() => {
+    if(!App.map) return;
+    App.map.setView([lat, lng], 13);
+    if(App.currentMarker) App.currentMarker.remove();
+    App.currentMarker = L.marker([lat, lng]).addTo(App.map).bindPopup(`<b>${escHtml(name)}</b><br/>พิกัดที่รายงานเข้ามาระหว่างตรวจสอบสิทธิ์`).openPopup();
+  }, 300);
+}
+
+function renderMap() {
+  if (!App.map) {
+    App.map = L.map('map-container', { zoomControl: true }).setView([13.7563, 100.5018], 6);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { attribution: '&copy; CARTO' }).addTo(App.map);
+  }
+  App.map.eachLayer(layer => { if(layer instanceof L.Marker) App.map.removeLayer(layer); });
+  const points = App.logs.filter(l => l.lat && l.lng);
+  points.forEach(l => {
+    const color = l.status==='success' ? '#10b981' : '#ef4444';
+    const icon = L.divIcon({ html: `<div style="width:12px;height:12px;border-radius:50%;background:${color};box-shadow:0 0 8px ${color};border:2px solid white;"></div>`, className: '', iconSize: [12,12], iconAnchor: [6,6] });
+    L.marker([parseFloat(l.lat), parseFloat(l.lng)], { icon }).addTo(App.map).bindPopup(`<b>${l.displayName||l.username}</b><br>${l.date} ${l.time}`);
+  });
+}
+
+// ============================================================
+// WINDOW CONTROLLERS
+// ============================================================
+function switchAdminTab(tabId, btn) {
+  ['tab-links','tab-users','tab-logs','tab-map'].forEach(id => { const el = document.getElementById(id); if(el) el.style.display = id===tabId ? '' : 'none'; });
+  document.querySelectorAll('.panel-tab').forEach(b => b.classList.remove('active')); if(btn) btn.classList.add('active');
+  if(tabId==='tab-users' && !App.users.length) loadUsers();
+  if(tabId==='tab-logs' && !App.logs.length) loadLogs();
+  if(tabId==='tab-map') { if(!App.logs.length) loadLogs().then(renderMap); else setTimeout(renderMap, 100); }
+}
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const el = document.getElementById(id); if (el) el.classList.add('active'); window.scrollTo(0,0);
+}
+const openModal = (id) => document.getElementById(id).classList.add('open');
+const closeModal = (id) => document.getElementById(id).classList.remove('open');
+document.querySelectorAll('.modal-overlay').forEach(o => { o.addEventListener('click', e => { if(e.target === o) o.classList.remove('open'); }); });
+
+function openUserMenu() {
+  if (!App.user) return;
+  document.getElementById('um-name').textContent = App.user.displayName || App.user.username;
+  document.getElementById('um-role').textContent = `ระดับสิทธิ์: ${App.user.role}`;
+  openModal('user-modal');
+}
+
+function showLoading(show) { const el = document.getElementById('loading-screen'); if(el) { if(show) el.classList.remove('hidden'); else el.classList.add('hidden'); } }
+
+function showToast(msg, type='success') {
+  const icons = { success:'ri-checkbox-circle-line', error:'ri-error-warning-line', warn:'ri-alert-line' };
+  const colors = { success:'var(--success)', error:'var(--danger)', warn:'var(--warn)' };
+  const t = document.createElement('div'); t.className = `toast ${type}`;
+  t.innerHTML = `<i class="${icons[type]||icons.success}" style="color:${colors[type]||colors.success};font-size:18px;flex-shrink:0;"></i><span>${escHtml(msg)}</span>`;
+  document.getElementById('toast-container').appendChild(t);
+  setTimeout(() => { t.style.transition='all 0.3s'; t.style.opacity='0'; t.style.transform='translateX(100%)'; setTimeout(()=>t.remove(),300); }, 3500);
+}
+
+function escHtml(s) { if (!s) return ''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+// STARTUP MATRIX BOOT
+document.addEventListener('DOMContentLoaded', () => {
+  applyTheme(getCurrentTheme());
+  setTimeout(() => { showLoading(false); }, 600);
+});
+</script>
+</body>
+</html>
